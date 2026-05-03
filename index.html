@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Taxi App</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: black;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🚖 Taxi App</h2>
+</header>
+
+<div class="container">
+
+    <h3>Реєстрація</h3>
+    <input type="text" id="name" placeholder="Ваше ім’я">
+    <input type="text" id="phone" placeholder="Номер телефону">
+    <button onclick="register()">Зареєструватися</button>
+
+    <div id="app" style="display:none;">
+        <h3>Замовлення поїздки</h3>
+
+        <input type="text" id="from" placeholder="Звідки">
+        <input type="text" id="to" placeholder="Куди">
+
+        <select id="carType">
+            <option value="100">Економ</option>
+            <option value="150">Комфорт</option>
+            <option value="250">Бізнес</option>
+            <option value="400">Люкс</option>
+        </select>
+
+        <button onclick="orderTaxi()">Замовити</button>
+
+        <div id="result"></div>
+    </div>
+
+</div>
+
+<script>
+    let user = null;
+
+    function register() {
+        const name = document.getElementById("name").value;
+        const phone = document.getElementById("phone").value;
+
+        if (!name || !phone) {
+            alert("Заповніть всі поля!");
+            return;
+        }
+
+        user = { name, phone };
+
+        document.getElementById("app").style.display = "block";
+
+        alert("Вітаємо, " + name);
+    }
+
+    function orderTaxi() {
+        const from = document.getElementById("from").value;
+        const to = document.getElementById("to").value;
+        const price = document.getElementById("carType").value;
+
+        if (!from || !to) {
+            alert("Введіть маршрут!");
+            return;
+        }
+
+        const driver = {
+            name: "Іван",
+            car: "Toyota Prius",
+            rating: 5
+        };
+
+        document.getElementById("result").innerHTML = `
+            <div class="card">
+                <p><b>Маршрут:</b> ${from} → ${to}</p>
+                <p><b>Ціна:</b> ${price} грн</p>
+                <p><b>Водій:</b> ${driver.name}</p>
+                <p><b>Авто:</b> ${driver.car}</p>
+                <p><b>Рейтинг:</b> ⭐ ${driver.rating}</p>
+                <button onclick="finishRide()">Завершити поїздку</button>
+            </div>
+        `;
+    }
+
+    function finishRide() {
+        alert("Поїздка завершена!");
+    }
+</script>
+
+</body>
+</html>
